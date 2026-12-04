@@ -22,58 +22,132 @@ The project also includes custom keys and logs to provide additional debugging i
 - Crash and exception logging.
 - Simple Android user interface.
 - MVVM architecture with repository pattern.
+- View Binding for accessing XML views.
+- Firebase crash and exception monitoring.
 
-## Technologies and Libraries Used
+## Technologies, Libraries and Dependencies Used
 
-- **Language:** Kotlin
-- **Platform:** Native Android
-- **UI:** XML Layouts
-- **Architecture:** MVVM
-- **Firebase:** Firebase Crashlytics
-- **Firebase Configuration:** Google Services Gradle Plugin
-- **AndroidX:** AppCompat, Core KTX, Activity KTX
-- **Lifecycle:** ViewModel and Lifecycle Runtime KTX
-- **Material Design:** Material Components
-- **Build System:** Gradle with Kotlin DSL
-- **IDE:** Android Studio
+### Development Environment
+
+| Technology | Details |
+|---|---|
+| Programming Language | Kotlin |
+| Platform | Native Android |
+| UI | XML Layouts |
+| Architecture | MVVM with Repository Pattern |
+| IDE | Android Studio |
+| Build System | Gradle with Kotlin DSL |
+| Java Compatibility | Java 11 |
+| Dependency Management | Gradle Version Catalog |
+
+### Android SDK Configuration
+
+| Configuration | Version |
+|---|---|
+| Namespace | `com.sourabbiswas.firebasecrashlytics` |
+| Application ID | `com.sourabbiswas.firebasecrashlytics` |
+| Compile SDK | 37 |
+| Minimum SDK | 26 (Android 8.0) |
+| Target SDK | 36 |
+| Version Code | 1 |
+| Version Name | 1.0 |
+
+### Gradle Plugins
+
+The following Gradle plugins are used:
+
+| Plugin | Purpose |
+|---|---|
+| Android Application Plugin | Builds the native Android application |
+| Google Services Gradle Plugin | Connects the Android application with Firebase |
+| Firebase Crashlytics Gradle Plugin | Configures Crashlytics integration and build tasks |
+
+Plugin aliases are managed through `gradle/libs.versions.toml`.
+
+### AndroidX and UI Libraries
+
+| Library | Purpose |
+|---|---|
+| AndroidX Activity KTX | Activity integration and Kotlin extensions |
+| AndroidX AppCompat | Backward-compatible Android UI components |
+| AndroidX ConstraintLayout | Flexible Android UI layouts |
+| AndroidX Core KTX | Android Kotlin extensions |
+| Material Components | Material Design UI components |
+
+### Firebase Libraries
+
+| Library | Version | Purpose |
+|---|---|---|
+| Firebase BOM | 35.2.0 | Manages compatible Firebase library versions |
+| Firebase Crashlytics | Managed by Firebase BOM | Captures and reports fatal crashes and non-fatal exceptions |
+
+### Lifecycle and Architecture Libraries
+
+| Library | Version | Purpose |
+|---|---|---|
+| Lifecycle ViewModel KTX | 2.10.0 | Manages UI-related data and business logic |
+| Lifecycle Runtime KTX | 2.10.0 | Provides lifecycle-aware coroutine support |
+
+### Testing Libraries
+
+| Library | Version | Purpose |
+|---|---|---|
+| JUnit | 4.13.2 | Local unit testing |
+| AndroidX Test JUnit | 1.3.0 | Android instrumentation testing |
+| Espresso Core | 3.7.0 | Android UI testing |
+
+### Build Configuration
+
+- View Binding: Enabled.
+- BuildConfig: Enabled.
+- Release Optimization: Disabled in the current release configuration.
+- Gradle Version Catalog: Used for centralized dependency and plugin management.
 
 ## Project Structure
 
 ```text
-app/
- └── src/main/
-     ├── java/com/sourabbiswas/firebasecrashlytics/
-     │   ├── CrashlyticsApplication.kt
-     │   ├── data/
-     │   │   └── repository/
-     │   │       └── CrashlyticsRepositoryImpl.kt
-     │   ├── domain/
-     │   │   └── repository/
-     │   │       └── CrashlyticsRepository.kt
-     │   ├── presentation/
-     │   │   └── main/
-     │   │       ├── MainActivity.kt
-     │   │       ├── CrashlyticsViewModel.kt
-     │   │       ├── CrashlyticsViewModelFactory.kt
-     │   │       └── CrashlyticsUiState.kt
-     │   └── utils/
-     │       └── CrashlyticsConstants.kt
-     ├── res/
-     │   ├── drawable/
-     │   ├── layout/
-     │   └── values/
-     └── AndroidManifest.xml
+FirebaseCrashlytics/
+├── app/
+│   ├── src/main/
+│   │   ├── java/com/sourabbiswas/firebasecrashlytics/
+│   │   │   ├── CrashlyticsApplication.kt
+│   │   │   ├── data/
+│   │   │   │   └── repository/
+│   │   │   │       └── CrashlyticsRepositoryImpl.kt
+│   │   │   ├── domain/
+│   │   │   │   └── repository/
+│   │   │   │       └── CrashlyticsRepository.kt
+│   │   │   ├── presentation/
+│   │   │   │   └── main/
+│   │   │   │       ├── MainActivity.kt
+│   │   │   │       ├── CrashlyticsViewModel.kt
+│   │   │   │       ├── CrashlyticsViewModelFactory.kt
+│   │   │   │       └── CrashlyticsUiState.kt
+│   │   │   └── utils/
+│   │   │       └── CrashlyticsConstants.kt
+│   │   ├── res/
+│   │   │   ├── drawable/
+│   │   │   ├── layout/
+│   │   │   └── values/
+│   │   └── AndroidManifest.xml
+│   └── build.gradle.kts
+├── gradle/
+│   └── libs.versions.toml
+├── build.gradle.kts
+├── settings.gradle.kts
+└── README.md
 ```
 
 ## Setup and Build Instructions
 
 ### Prerequisites
 
-- Android Studio
-- JDK 11 or compatible Gradle JDK configuration
-- Android SDK
-- An Android device or emulator running Android 8.0 (API 26) or higher
-- A Google account
+- Android Studio.
+- JDK compatible with the configured Android Gradle Plugin.
+- Android SDK 37.
+- An Android device or emulator running Android 8.0 (API 26) or higher.
+- A Google account.
+- Internet connection for Firebase configuration and report uploads.
 
 ### 1. Clone the Repository
 
@@ -81,7 +155,7 @@ app/
 git clone https://github.com/YOUR_USERNAME/Firebase-Crashlytics-Demo.git
 ```
 
-Open the project in Android Studio.
+Open the cloned project in Android Studio.
 
 ### 2. Configure Firebase
 
@@ -98,12 +172,12 @@ com.sourabbiswas.firebasecrashlytics
 6. Place the downloaded file inside the `app/` directory.
 
 ```text
-Firebase-Crashlytics-Demo/
- └── app/
-     └── google-services.json
+FirebaseCrashlytics/
+└── app/
+    └── google-services.json
 ```
 
-7. Enable Firebase Crashlytics for your project.
+7. Enable Firebase Crashlytics in your Firebase project.
 8. Ensure that the Google Services and Firebase Crashlytics Gradle plugins are configured.
 9. Sync the project with Gradle files.
 
@@ -180,23 +254,23 @@ FirebaseCrashlytics.getInstance()
 5. The exception is caught using a `try-catch` block.
 6. The exception is sent to Firebase Crashlytics using `recordException()`.
 7. The application remains open and displays a success message.
-8. Reopen the application if needed and check Firebase Console → Crashlytics.
+8. Check Firebase Console → Crashlytics for the non-fatal report.
 
 **Expected Result:** Firebase Crashlytics records a non-fatal `NullPointerException`, and the application continues running.
 
 ## Viewing Crash Reports in Firebase
 
-1. Open [Firebase Console](https://console.firebase.google.com/).
+1. Open the [Firebase Console](https://console.firebase.google.com/).
 2. Select your Firebase project.
 3. Navigate to **Run → Crashlytics**.
 4. Select your Android application.
 5. Open the reported issues to inspect:
-    - Exception type
-    - Stack trace
-    - Event details
-    - Custom keys
-    - Logs
-    - Device and application information
+   - Exception type.
+   - Stack trace.
+   - Event details.
+   - Custom keys.
+   - Logs.
+   - Device and application information.
 
 **Note:** Crash reports may take some time to appear. Fatal reports are generally uploaded on the next application launch after the crash. Non-fatal reports are uploaded asynchronously.
 
@@ -210,6 +284,7 @@ FirebaseCrashlytics.getInstance()
 - A valid Firebase project and matching `google-services.json` configuration are required.
 - The application uses test exceptions and should not be used to generate production crash reports.
 - The project requires Android 8.0 (API 26) or higher.
+- The application demonstrates basic Crashlytics reporting and is not intended as a production error-monitoring solution.
 
 ## Security Notes
 
@@ -217,6 +292,7 @@ FirebaseCrashlytics.getInstance()
 - Do not commit sensitive credentials.
 - Configure your own Firebase project and use its corresponding `google-services.json` file.
 - Keep signing credentials secure.
+- If `google-services.json` is excluded from the repository, every developer must add their own Firebase configuration before building the application.
 
 ## Author
 
